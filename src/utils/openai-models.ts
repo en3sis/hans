@@ -40,7 +40,7 @@ export const OPENAI_MODELS: readonly OpenAIModelInfo[] = [
   {
     id: 'gpt-5-nano',
     label: '5 nano',
-    description: 'Cheapest, latest — Hans default.',
+    description: 'Cheapest, but OpenAI shuts it down on 11 Dec 2026.',
     inputPerMTokens: 0.05,
     cachedInputPerMTokens: 0.01,
     outputPerMTokens: 0.4,
@@ -52,6 +52,16 @@ export const OPENAI_MODELS: readonly OpenAIModelInfo[] = [
     description: 'Cheap 4.1 — short answers, basic Q&A.',
     inputPerMTokens: 0.1,
     outputPerMTokens: 0.4,
+  },
+  {
+    id: 'gpt-6-luna',
+    label: '6 Luna',
+    description: 'Small and cheap, replaces 5 nano — Hans default.',
+    inputPerMTokens: 0.1,
+    cachedInputPerMTokens: 0.01,
+    outputPerMTokens: 0.5,
+    // Lowest effort gpt-6-luna accepts; it rejects 'minimal' with a 400.
+    reasoningEffort: 'none',
   },
   {
     id: 'gpt-4o-mini',
@@ -85,7 +95,7 @@ export const OPENAI_MODELS: readonly OpenAIModelInfo[] = [
 
 export type OpenAIModelId = (typeof OPENAI_MODELS)[number]['id']
 
-export const DEFAULT_OPENAI_MODEL: OpenAIModelId = 'gpt-5-nano'
+export const DEFAULT_OPENAI_MODEL: OpenAIModelId = 'gpt-6-luna'
 
 const MODEL_INDEX: Record<string, OpenAIModelInfo> = Object.fromEntries(
   OPENAI_MODELS.map((m) => [m.id, m]),
